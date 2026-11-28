@@ -89,7 +89,7 @@ section{padding:var(--s5) 0}
 @keyframes sp{to{transform:translate(var(--dx),-34px) scale(.3);opacity:0}}
 footer{border-top:1px solid var(--line);padding:var(--s4) 0 6rem;color:var(--muted);font-size:.85rem;text-align:center}
 @media(max-width:800px){.hero,.head,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.golden-img{aspect-ratio:1.618/1;border-radius:var(--s4)}nav a{margin-left:var(--s2)}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(max-width:359px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .gold-split{display:grid;grid-template-columns:1.618fr 1fr;gap:var(--s4);align-items:stretch}
 .gold-split.rev{grid-template-columns:1fr 1.618fr}
@@ -166,6 +166,7 @@ dialog::backdrop{background:rgba(30,27,40,.5)}
  .dprev{min-height:320px}.panel{padding:var(--s3)}.quote{padding:var(--s3)}
  .row{flex-wrap:wrap}dialog{width:94vw}.marquee div{font-size:1.1rem}
 }
+@media(max-width:640px){.grid{gap:var(--s2)}.info{padding:var(--s2)}.info h3{font-size:1.15rem}.tag{font-size:.9rem}.price{font-size:1.15rem}.stone,.meta{font-size:.7rem}.acts .btn{flex:1 1 100%}.badge{font-size:.6rem}.up{font-size:.65rem}}
 @media(hover:none){.card:hover{transform:none;box-shadow:none}}
 .zc{left:auto;right:var(--s2)}.dprev:not([data-m="3"]) .zc{display:none}
 </style>
@@ -670,8 +671,9 @@ $('clr').onclick=()=>{Object.keys(cart).forEach(k=>cart[k].q=0);render()};
 render();
 
 /* Efectos */
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 120px 0px'}):null;
 document.querySelectorAll('.rv').forEach(e=>io?io.observe(e):e.classList.add('in'));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')),3500);
 /* Títulos con movimiento */
 function sp(n,c){[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const w=document.createElement('span');w.className='w';const q=document.createElement('span');q.textContent=t;q.style.setProperty('--i',c.i++);w.append(q);f.append(w)});k.replaceWith(f)}else sp(k,c)})}
 const mvs=[...document.querySelectorAll('.mv')];
