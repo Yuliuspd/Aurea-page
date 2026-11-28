@@ -492,9 +492,22 @@ function rend(o){
    case 'locket':b=chain+bail(34)+ln(100,40,100,62)+'<circle cx="100" cy="100" r="38" fill="'+M+'" stroke="'+M+'" stroke-width="6"/><circle cx="100" cy="100" r="31" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>'+S(76,76,48);dy=27;break;
    case 'inicial':b=chain+bail(34)+ln(100,40,100,66)+'<text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="104" fill="'+M+'">'+(o.ini||'A')+'</text>'+S(118,56,38);dy=27;break;
    case 'eslabones':{const N=18;for(let i=0;i<N;i++){const a=i*2*Math.PI/N,x=100+70*Math.cos(a),y=105+46*Math.sin(a),r=Math.atan2(46*Math.cos(a),-70*Math.sin(a))*180/Math.PI+(i%2?90:0);b+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="9" ry="4.5" transform="rotate('+r.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="none" stroke="'+M+'" stroke-width="2.4"/>'}b+=S(85,43,30);dy=-4;sc=1.25;break}
-   case 'trenza':{b='<ellipse cx="100" cy="105" rx="70" ry="46" fill="none" stroke="'+M+'" stroke-width="14"/>';for(let i=0;i<40;i++){const a=i*2*Math.PI/40,x=100+70*Math.cos(a),y=105+46*Math.sin(a),tx=-70*Math.sin(a),ty=46*Math.cos(a),tl=Math.hypot(tx,ty),ux=tx/tl,uy=ty/tl,vx=uy,vy=-ux;b+='<path d="M'+(x-vx*7-ux*4).toFixed(1)+' '+(y-vy*7-uy*4).toFixed(1)+'L'+(x+vx*7+ux*4).toFixed(1)+' '+(y+vy*7+uy*4).toFixed(1)+'" stroke="rgba(0,0,0,.3)" stroke-width="1.5" fill="none"/>'}b+=S(88,45,24);dy=-4;sc=1.25;break}
+   case 'trenza':{
+    const cx=100,cy=105,rx=70,ry=46,a0=Math.PI/2+.26,a1=Math.PI/2+2*Math.PI-.26,P2=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)],pts=[];
+    for(let i=0;i<=80;i++){const p=P2(a0+(a1-a0)*i/80);pts.push(p[0].toFixed(1)+','+p[1].toFixed(1))}
+    b='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+M+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>';
+    for(let i=0;i<56;i++){const a=a0+(a1-a0)*i/55,p=P2(a),tx=-rx*Math.sin(a),ty=ry*Math.cos(a),tl=Math.hypot(tx,ty),ux=tx/tl,uy=ty/tl,vx=uy,vy=-ux,c=i%2?'rgba(255,255,255,.55)':'rgba(0,0,0,.22)';
+      b+='<path d="M'+(p[0]-vx*5-ux*3).toFixed(1)+' '+(p[1]-vy*5-uy*3).toFixed(1)+'L'+(p[0]+vx*5+ux*3).toFixed(1)+' '+(p[1]+vy*5+uy*3).toFixed(1)+'" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" fill="none"/>'}
+    [a0,a1].forEach(a=>{const p=P2(a);b+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="8" fill="'+M+'" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.5" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>'});
+    b+=S(88,45,24);dy=-4;sc=1.25;break}
    case 'brazalete':b='<ellipse cx="100" cy="105" rx="72" ry="48" fill="none" stroke="'+M+'" stroke-width="12"/><ellipse cx="100" cy="105" rx="72" ry="48" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>'+S(72,27,56);dy=-4;sc=1.25;break;
-   case 'filigrana':{for(let i=0;i<14;i++){const a=i*2*Math.PI/14,x=(100+70*Math.cos(a)).toFixed(1),y=(105+46*Math.sin(a)).toFixed(1);b+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="'+M+'" stroke-width="2.2"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+M+'"/>'}b+=S(86,44,28);dy=-4;sc=1.1;break}
+   case 'filigrana':{
+    const N=9,cx=100,cy=105,rx=70,ry=46;
+    for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),rot=Math.atan2(ry*Math.cos(a),-rx*Math.sin(a))*180/Math.PI;
+      if(i>0)b+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot.toFixed(1)+')"><path d="M-17 0L0 -10L17 0L0 10Z" fill="none" stroke="'+M+'" stroke-width="2.2" stroke-linejoin="round"/><path d="M-9 0L0 -5.5L9 0L0 5.5Z" fill="none" stroke="'+M+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M-17 0H-9M9 0H17M0 -10V-5.5M0 10V5.5" stroke="'+M+'" stroke-width="1.3"/><circle r="2" fill="'+M+'"/></g>';
+      const am=a+Math.PI/N,mx=(cx+rx*Math.cos(am)).toFixed(1),my=(cy+ry*Math.sin(am)).toFixed(1);
+      b+=i===4?'<ellipse cx="'+mx+'" cy="'+my+'" rx="6" ry="3.5" fill="'+M+'"/>':'<circle cx="'+mx+'" cy="'+my+'" r="3" fill="none" stroke="'+M+'" stroke-width="1.6"/>'}
+    b+=S(86,44,28);dy=-4;sc=1.1;break}
    case 'riviere':{b='<ellipse cx="100" cy="105" rx="70" ry="46" fill="none" stroke="'+M+'" stroke-width="3"/>';for(let i=0;i<15;i++){const a=i*2*Math.PI/15;b+=S(+(100+70*Math.cos(a)-10).toFixed(1),+(105+46*Math.sin(a)-10).toFixed(1),20)}dy=-4;sc=1.25;break}
    case 'luna':b=chain+bail(34)+ln(100,40,100,56)+'<path d="M100 56A44 44 0 0 0 100 144A60 60 0 0 1 100 56Z" fill="none" stroke="'+M+'" stroke-width="7" stroke-linejoin="round"/>'+S(56,88,28);dy=27;break;
    case 'estrella':{const pts=[];for(let i=0;i<10;i++){const r=i%2?20:46,a=-Math.PI/2+i*Math.PI/5;pts.push((100+r*Math.cos(a)).toFixed(1)+','+(104+r*Math.sin(a)).toFixed(1))}b=chain+bail(34)+ln(100,40,100,58)+'<polygon points="'+pts.join(' ')+'" fill="none" stroke="'+M+'" stroke-width="6" stroke-linejoin="round"/>'+S(86,90,28);dy=27;break}
@@ -550,9 +563,9 @@ const DESC=[
  'Relicario de plata 925 con una amatista en cabujón. Guarda una foto o un mensaje pequeño.',
  'Dije con tu inicial en oro blanco 18K y una aguamarina en talla princesa.',
  'Cadena fina de eslabones en plata 925 con una aguamarina redonda al centro. Ligera, delicada y de cierre ajustable.',
- 'Trenzado artesanal en oro amarillo 18K, con un citrino ovalado al frente. Textura de orfebrería y cierre ajustable.',
+ 'Brazalete de cable trenzado en oro amarillo 18K, abierto y ajustable, con terminales acanalados y un citrino ovalado al frente. Textura de orfebrería.',
  'Brazalete rígido en oro rosa 18K con un cuarzo rosa en cabujón. Línea limpia, presencia serena y talla única.',
- 'Filigrana en oro amarillo 18K: aros calados entrelazados con una esmeralda en talla cojín al centro. Cierre ajustable.',
+ 'Filigrana en oro amarillo 18K: eslabones calados en forma de rombo, unidos uno a uno, con una esmeralda en talla cojín al centro y cierre de mosquetón.',
  'Río de zafiros redondos engastados uno a uno en oro blanco 18K. Brillo continuo y cierre de seguridad.',
  'Río de esmeraldas en talla esmeralda engastadas en oro amarillo 18K. Pieza de colección, pensada como inversión.',
  'Media luna en oro blanco 18K con un zafiro redondo. Delicada y fácil de combinar.',
@@ -835,8 +848,11 @@ function stoneGrp(k,w,st,mats,flat){
     u.add(new THREE.Mesh(tubeOut(k,1.09,.04,.075),mats.metal));
   }
   u.scale.setScalar(w/2);g.add(u);return g}
+function rhombFrame(sx,sy,hx,hy){
+  const rh=(a,b)=>[[a,0],[0,b],[-a,0],[0,-b]].map(p=>V2(p[0],p[1])),sh=new THREE.Shape(rh(sx,sy));sh.holes.push(new THREE.Path(rh(hx,hy)));
+  const g=new THREE.ExtrudeGeometry(sh,{depth:.035,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:1});g.translate(0,0,-.0175);return g}
 function build3(o){
-  if(!GE.ball){GE.ball=keep(new THREE.SphereGeometry(1,16,12));GE.link=keep(new THREE.TorusGeometry(.034,.009,6,12));GE.link2=keep(new THREE.TorusGeometry(.06,.017,6,14))}
+  if(!GE.ball){GE.ball=keep(new THREE.SphereGeometry(1,16,12));GE.link=keep(new THREE.TorusGeometry(.034,.009,6,12));GE.link2=keep(new THREE.TorusGeometry(.06,.017,6,14));GE.f1=keep(rhombFrame(.13,.2,.1,.165));GE.f2=keep(rhombFrame(.07,.11,.045,.07))}
   const G=new THREE.Group(),col=new THREE.Color(MET[o.met]),
   mats={metal:new THREE.MeshStandardMaterial({color:col,metalness:1,roughness:.2,side:THREE.DoubleSide}),
    dark:new THREE.MeshStandardMaterial({color:col.clone().multiplyScalar(.5),metalness:1,roughness:.4,side:THREE.DoubleSide}),
@@ -887,14 +903,30 @@ function build3(o){
         const q=new THREE.Quaternion().setFromUnitVectors(V3(1,0,0),tg),qa=new THREE.Quaternion().setFromAxisAngle(tg,(i%2)*TP);m.quaternion.copy(qa.multiply(q));m.scale.set(1.5,1,1);G.add(m)}
       rad(S(k,.3,'bezel'),TP,sr(.3,Rb+.04));ball(.05,0,-Rb,0)}
     else if(L==='trenza'){
-      const th=.09,Ro=Rb+th;lathe(Rb,th,.11);
-      for(let i=0;i<44;i++){const a=i*2*Math.PI/44,c=Math.cos(a),s=Math.sin(a),r=Ro+.008,tx=-s*.035,ty=c*.035;rd([r*c-tx,r*s-ty,-.1],[r*c+tx,r*s+ty,.1],.018)}
-      rad(S(k,.34,'bezel'),TP,sr(.34,Ro))}
+      const a0=-TP+.42,a1=3*TP-.42,rho=.075,tw=30,pm=new THREE.MeshStandardMaterial({color:col.clone().lerp(new THREE.Color('#ffffff'),.42),metalness:1,roughness:.25,side:THREE.DoubleSide});G.userData.mats.push(pm);
+      for(let j=0;j<4;j++){const pts=[],n=360;
+        for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,ph=j*TP+a*tw,c=Math.cos(a),s=Math.sin(a),o=rho*Math.cos(ph),z=rho*Math.sin(ph);pts.push(V3((Rb+o)*c,(Rb+o)*s,z))}
+        G.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),n,.045,6,false),j%2?pm:mats.metal))}
+      const cap=(a,sg)=>{
+        const gp=new THREE.Group(),c=Math.cos(a),s=Math.sin(a);gp.position.set(Rb*c,Rb*s,0);gp.quaternion.setFromUnitVectors(V3(0,1,0),V3(-s*sg,c*sg,0));
+        const cy=M(new THREE.CylinderGeometry(.115,.115,.2,24));cy.position.y=.1;gp.add(cy);
+        [.05,.11,.17].forEach(y=>{const t=M(new THREE.TorusGeometry(.115,.018,8,24));t.rotation.x=TP;t.position.y=y;gp.add(t)});
+        const d=M(GE.ball);d.scale.set(.115,.08,.115);d.position.y=.2;gp.add(d);G.add(gp)};
+      cap(a0,-1);cap(a1,1);
+      const ct=M(new THREE.CylinderGeometry(.13,.13,.2,24));ct.rotation.z=TP;ct.position.set(0,Rb,0);G.add(ct);
+      tor(.13,.015,-.07,Rb,0,TP);tor(.13,.015,.07,Rb,0,TP);
+      rad(S(k,.34,'bezel'),TP,sr(.34,Rb+.12))}
     else if(L==='brazalete'){
       const th=.07,Ro=Rb+th;lathe(Rb,th,.15);tor(Ro,.012,0,0,.11);tor(Ro,.012,0,0,-.11);rad(S(k,.5,'bezel'),TP,sr(.5,Ro))}
     else if(L==='filigrana'){
-      tor(Rb,.012,0,0,0);
-      for(let i=0;i<14;i++){if(i===3)continue;const a=(i+.5)*2*Math.PI/14,x=Rb*Math.cos(a),y=Rb*Math.sin(a),z=i%2?.03:-.03;tor(.17,.015,x,y,z);ball(.03,x,y,z)}
+      const N=9,link=()=>{const g=new THREE.Group();g.add(M(GE.f1),M(GE.f2));
+        [[[0,.2,0],[0,.11,0]],[[0,-.2,0],[0,-.11,0]],[[.13,0,0],[.07,0,0]],[[-.13,0,0],[-.07,0,0]]].forEach(q=>g.add(rod(q[0],q[1],.012,mats.metal,6)));
+        const b=M(GE.ball);b.scale.setScalar(.028);g.add(b);return g};
+      for(let i=0;i<N;i++){const a=TP+i*2*Math.PI/N;
+        if(i>0)rad(link(),a,Rb);
+        const am=a+Math.PI/N,x=Rb*Math.cos(am),y=Rb*Math.sin(am);
+        if(i===4){const b=M(GE.ball);b.scale.set(.065,.035,.03);at(b,x,y,0);tor(.04,.012,x,y-.05,0)}
+        else tor(.06,.012,x,y,0)}
       rad(S(k,.3,'bezel'),TP,sr(.3,Rb))}
     else{tor(Rb,.02,0,0,0);const w=.26;for(let i=0;i<15;i++)rad(S(k,w,'bezel'),TP+i*2*Math.PI/15,sr(w,Rb))}
   }else{
