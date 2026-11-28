@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurea · Joyería en Bogotá</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --s1:.5rem;--s2:.809rem;--s3:1.309rem;--s4:2.118rem;--s5:3.427rem;
+  --bg:#FBF8F6;--surface:#FFFFFF;--ink:#3B3550;--muted:#7A7390;--line:#E9E2EA;
+  --rose:#F4D3D9;--aqua:#CDEDE6;--lilac:#DCD0EE;--citrine:#F7E8B5;--peridot:#DDE9C0;--sapphire:#CBD9EE;
+  --accent:#8E7CB8;--accent-ink:#fff;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1E1B28;--surface:#2A2638;--ink:#F1ECF7;--muted:#B3AAC8;--line:#403A55;
+  --rose:#5A4350;--aqua:#3B5654;--lilac:#4B4268;--citrine:#5C5538;--peridot:#4A5538;--sapphire:#3C4B66;
+  --accent:#B9A8E0;--accent-ink:#1E1B28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1B28;--surface:#2A2638;--ink:#F1ECF7;--muted:#B3AAC8;--line:#403A55;
+  --rose:#5A4350;--aqua:#3B5654;--lilac:#4B4268;--citrine:#5C5538;--peridot:#4A5538;--sapphire:#3C4B66;
+  --accent:#B9A8E0;--accent-ink:#1E1B28;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:300 1rem/1.618 'Jost',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(2.6rem,6vw,4.236rem)}h2{font-size:clamp(1.8rem,3.5vw,2.618rem)}h3{font-size:1.45rem}
+em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--s3)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:var(--s2) 0}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.618rem;letter-spacing:.12em}
+nav a{color:var(--ink);text-decoration:none;margin-left:var(--s3);font-size:.88rem;letter-spacing:.06em}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;padding:var(--s2) var(--s4);border-radius:999px;font:400 .92rem 'Jost',sans-serif;letter-spacing:.06em;cursor:pointer;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:var(--s1) var(--s3);font-size:.82rem}
+.hero{display:grid;grid-template-columns:1.618fr 1fr;gap:var(--s4);align-items:center;padding:var(--s5) 0}
+.hero p.lead{max-width:36ch;margin:var(--s3) 0;color:var(--muted);font-size:1.15rem}
+.kick{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+#phrase{display:block;min-height:2.4em;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--accent);transition:opacity .5s}
+.golden-img{position:relative;aspect-ratio:1/1.618;border-radius:var(--s4) var(--s4) 999px 999px;overflow:hidden;background:linear-gradient(160deg,var(--lilac),var(--rose) 61.8%,var(--citrine));display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px)}}
+.golden-img svg{width:38.2%;opacity:.6}
+.marquee{overflow:hidden;background:var(--lilac);padding:var(--s2) 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 30s linear infinite;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic}
+.marquee span{margin:0 var(--s4)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:var(--s5) 0}
+.head{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--s4);align-items:end;margin-bottom:var(--s4)}
+.head p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s3)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.35rem 1rem;border-radius:999px;cursor:pointer;font:300 .88rem 'Jost',sans-serif}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--s3);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 22%,transparent)}
+.card.hl{outline:3px solid var(--accent)}
+.ph{position:relative;aspect-ratio:1/1.618;background-size:cover;background-position:center;display:grid;place-items:center;transition:background-size .4s}
+.ph svg{width:38.2%;opacity:.75}
+.up{position:absolute;bottom:var(--s2);right:var(--s2);background:var(--surface);font-size:.72rem;padding:.25rem .7rem;border-radius:999px;cursor:pointer;border:1px solid var(--line)}
+.up input{display:none}
+.heart{position:absolute;top:var(--s2);right:var(--s2);width:2.1rem;height:2.1rem;border-radius:50%;border:0;background:var(--surface);cursor:pointer;font-size:1.1rem;color:var(--accent);transition:transform .2s}
+.heart.on{transform:scale(1.2)}
+.info{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);flex:1}
+.stone{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.price{font-family:'Cormorant Garamond',serif;font-size:1.35rem}
+.acts{margin-top:auto;display:flex;gap:var(--s1);flex-wrap:wrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--s3);padding:var(--s4)}
+.two{display:grid;grid-template-columns:1.618fr 1fr;gap:var(--s4)}
+.opts{display:grid;gap:var(--s1);margin:var(--s3) 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:var(--s2) var(--s3);border-radius:var(--s2);cursor:pointer;font:300 1rem 'Jost',sans-serif;transition:background .2s}
+.opt:hover{background:var(--lilac)}
+.result{text-align:center;padding:var(--s3);border-radius:var(--s3)}
+.stackviz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:230px;background:linear-gradient(160deg,var(--bg),var(--lilac));border-radius:var(--s3);padding:var(--s3)}
+.band{height:18px;border-radius:99px;width:61.8%;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);animation:pop .4s}
+@keyframes pop{from{transform:scaleX(0)}}
+.dots{display:flex;gap:var(--s1);flex-wrap:wrap;margin:var(--s3) 0}
+.dot{width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid transparent;cursor:pointer;outline:1px solid var(--line)}
+.dot.on{border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.row button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:1.6rem;height:1.6rem;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-family:'Cormorant Garamond',serif;font-size:1.618rem;padding:var(--s3) 0}
+.empty{color:var(--muted);padding:var(--s2) 0}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s3)}
+.tags span{background:var(--aqua);padding:.25rem .9rem;border-radius:999px;font-size:.85rem}
+.wa{position:fixed;right:var(--s3);bottom:calc(var(--s3) + env(safe-area-inset-bottom,0px));z-index:6;background:var(--aqua);color:var(--ink);text-decoration:none;padding:var(--s2) var(--s3);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-weight:400;border:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(21px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.sp{position:fixed;pointer-events:none;z-index:9;color:var(--accent);animation:sp .8s forwards}
+@keyframes sp{to{transform:translate(var(--dx),-34px) scale(.3);opacity:0}}
+footer{border-top:1px solid var(--line);padding:var(--s4) 0 6rem;color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:800px){.hero,.head,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.golden-img{aspect-ratio:1.618/1;border-radius:var(--s4)}nav a{margin-left:var(--s2)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.gold-split{display:grid;grid-template-columns:1.618fr 1fr;gap:var(--s4);align-items:stretch}
+.gold-split.rev{grid-template-columns:1fr 1.618fr}
+.gslot{position:relative;aspect-ratio:1.618/1;border-radius:var(--s3);overflow:hidden;background:linear-gradient(135deg,var(--peridot),var(--aqua) 61.8%,var(--sapphire)) center/cover;display:grid;place-items:center}
+.gslot>svg:not(.sp2){width:14%;opacity:.55}
+.sp2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.golden-img svg.sp2{width:100%;opacity:1}
+.sp2 path.s{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:.7;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.5s ease .3s}
+.in .sp2 path.s{stroke-dashoffset:0}
+.tl{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s3)}
+.det{margin-top:var(--s3);padding:var(--s2) var(--s3);background:var(--lilac);border-radius:var(--s2);min-height:6rem}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin-top:var(--s4)}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--s2);padding:var(--s3);font-size:.92rem}
+.fact b{display:block;font:500 1.618rem 'Cormorant Garamond',serif;color:var(--accent);line-height:1.1;margin-bottom:var(--s1)}
+.stackc{display:grid;gap:var(--s2)}
+.quote{background:linear-gradient(160deg,var(--lilac),var(--rose));border-radius:var(--s3);padding:var(--s4);display:flex;flex-direction:column;justify-content:center;gap:var(--s2)}
+.quote span{font:italic 500 4.236rem 'Cormorant Garamond',serif;line-height:1;color:var(--accent);animation:float 5s ease-in-out infinite}
+.quote p{font:italic 500 1.618rem 'Cormorant Garamond',serif;line-height:1.25}
+.quote .btn{align-self:flex-start}
+.src{font-size:.78rem;color:var(--muted);margin-top:var(--s3)}
+.m{display:grid;grid-template-columns:38.2% 1fr;gap:var(--s2);align-items:center;width:100%;background:none;border:0;color:var(--ink);padding:var(--s1) 0;cursor:pointer;text-align:left;font:300 .92rem 'Jost',sans-serif}
+.m.on>span:first-child{font-weight:500}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.09s)}
+.in .w>span{transform:none}
+.mv{will-change:transform}
+@media(max-width:800px){.gold-split,.gold-split.rev{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){nav a:nth-child(n+2):nth-last-child(n+2){display:none}.facts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.w>span{transform:none}.bar i{width:var(--w)}.sp2 path.s{stroke-dashoffset:0}}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);padding:var(--s4) var(--s3);text-align:center;font-size:.88rem;color:var(--muted)}
+.strip b{display:block;font:500 1.25rem 'Cormorant Garamond',serif;color:var(--ink)}
+.meta{font-size:.85rem;color:var(--muted)}
+.ph svg.cut{width:61.8%;opacity:.9}
+.cutg{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2)}
+.cutb{background:var(--surface);border:1px solid var(--line);border-radius:var(--s2);padding:var(--s2);cursor:pointer;color:var(--ink);font:300 .85rem 'Jost',sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cutb svg{width:50%}.cutb.on{border-color:var(--accent);background:var(--lilac)}
+.tbox{display:flex;gap:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--s3);padding:var(--s3);align-items:center}
+.tbig{flex:0 0 38.2%;aspect-ratio:1/1.618;border-radius:var(--s3);background:linear-gradient(160deg,var(--lilac),var(--aqua));display:grid;place-items:center}
+.tbig svg{width:75%;transition:transform .5s}#ttx{flex:1}
+.dprev{min-height:340px;border-radius:var(--s3);background:linear-gradient(135deg,var(--lilac),var(--rose) 61.8%,var(--citrine));overflow:hidden;display:grid;place-items:center;padding:var(--s3)}
+.dprev svg{width:100%;height:100%;max-height:520px;display:block}.gold-split>*{min-width:0}
+.cg{margin-bottom:var(--s2)}.cg b{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:400}
+.cg div{display:flex;flex-wrap:wrap;gap:6px}
+dialog{border:1px solid var(--line);border-radius:var(--s3);padding:0;background:var(--surface);color:var(--ink);width:min(760px,92vw)}
+dialog::backdrop{background:rgba(30,27,40,.5)}
+.dwrap{display:grid;grid-template-columns:38.2% 1fr;gap:var(--s3);padding:var(--s3)}
+.dph{aspect-ratio:1/1.618;border-radius:var(--s2);display:grid;place-items:center}.dph svg{width:75%}
+.dtx{display:flex;flex-direction:column;gap:var(--s1)}.dtx ul{padding-left:1.2rem}
+@media(max-width:800px){.strip{grid-template-columns:1fr 1fr}.tbox{flex-direction:column}.tbig{flex:none;width:61.8%}.dwrap{grid-template-columns:1fr}.dph{aspect-ratio:1.618/1}}
+.ph svg.pv{width:80%;opacity:1}
+.badge{position:absolute;top:var(--s2);left:var(--s2);background:var(--surface);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .7rem;border-radius:999px}
+.tag{font:italic 500 1.05rem 'Cormorant Garamond',serif;color:var(--muted)}
+.dph svg.pv{width:90%}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><span class="logo">AUREA</span><div><a href="#catalogo">Colección</a><a href="#tallas">Tallas</a><a href="#disena">Diseña tu joya ✦</a><a href="#esmeraldas">Esmeraldas</a><a href="#taller">Taller</a><a href="#pedido">♡<b id="hc"></b> Mi selección <b id="cc">0</b></a></div></nav></div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="kick">Joyería fina · Bogotá, Colombia</span>
+    <h1 class="mv">Piedras con <em>carácter</em>, talladas para ti</h1>
+    <span id="phrase"></span>
+    <p class="lead">Esmeraldas, aguamarinas, amatistas y más, montadas en oro y plata con la talla que mejor las lleva.</p>
+    <a class="btn" href="#disena">Diseña tu joya ✦</a> <a class="btn ghost" href="#catalogo">Ver catálogo</a>
+  </div>
+  <div class="golden-img in" id="hero-img" role="img" aria-label="Imagen principal"></div>
+</div>
+
+<div class="marquee"><div id="mq"></div></div>
+<div class="wrap strip"><span><b>Oro 18K</b>y plata 925</span><span><b>Piedras naturales</b>seleccionadas</span><span><b>A tu medida</b>talla, piedra y metal</span><span><b>Asesoría</b>por WhatsApp</span></div>
+
+<div class="wrap">
+<section id="catalogo" class="rv">
+  <div class="head"><h2 class="mv">Catálogo</h2><p>Quince piezas únicas y llamativas, inspiradas en estatus, recuerdos y emociones. Guarda tus favoritas, personalízalas o pídelas por WhatsApp.</p></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="tallas" class="rv">
+  <div class="head"><h2>Guía de <em>tallas</em></h2><p>Las ocho tallas más usadas en joyería. Toca una para ver cómo se trabaja la piedra y en qué piezas luce mejor.</p></div>
+  <div class="gold-split"><div class="tbox"><div class="tbig" id="tbig"></div><div id="ttx"></div></div><div class="cutg" id="tgrid"></div></div>
+</section>
+
+<section id="disena" class="rv">
+  <div class="head"><h2>Diseña tu <em>joya</em></h2><p>Elige pieza, talla, piedra y metal. Mira el resultado al instante y pide tu cotización por WhatsApp.</p></div>
+  <div class="gold-split"><div class="dprev" id="dprev"></div>
+    <div class="panel"><div id="cfg"></div><div class="acts" style="margin-top:var(--s3)"><button class="btn ghost sm" id="cadd">Añadir a mi selección</button><a class="btn sm" id="cwa2" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></div></div>
+</section>
+
+<section id="esmeraldas" class="rv">
+  <div class="head"><h2 class="mv">Esmeraldas de <em>Colombia</em></h2><p>Del Boyacá prehispánico a las vitrinas del mundo: más de dos milenios de historia, contrastada con la GIA y el Smithsonian.</p></div>
+  <div class="gold-split">
+    <div class="gslot" id="emslot"></div>
+    <div class="panel"><div class="tl" id="tl"></div><div class="det" id="tdet"></div></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>3 zonas</b>Muzo, Coscuez y Chivor, entre Boyacá y Cundinamarca, al norte y noreste de Bogotá.</div>
+    <div class="fact"><b>Chivor</b>Los historiadores la señalan como fuente de las primeras esmeraldas exportadas desde América.</div>
+    <div class="fact"><b>Gotas de aceite</b>Nombre comercial, en español, de las esmeraldas de alta calidad.</div>
+    <div class="fact"><b>Lutitas negras</b>Las esmeraldas colombianas se formaron en rocas sedimentarias del Cretácico.</div>
+  </div>
+  <p class="src">Fuentes: GIA (Gems &amp; Gemology: «Colombian Emerald Industry», 2017; Ringsrud, 1986; archivo Rainier, 2016) y Smithsonian NMNH.</p>
+</section>
+
+<section id="materias" class="rv">
+  <div class="head"><h2 class="mv">Materias <em>primas</em></h2><p>Toca cada material: la dureza de las piedras y la pureza de los metales explican cómo cuidar y valorar una joya.</p></div>
+  <div class="gold-split">
+    <div class="panel"><h3>Dureza de piedras · escala de Mohs</h3><div id="mohs" style="margin-top:var(--s2)"></div><div class="det" id="mdet"></div><p class="src">La escala de Mohs es ordinal: mide resistencia al rayado, no es lineal.</p></div>
+    <div class="panel"><h3>Pureza de metales</h3><div id="met" style="margin-top:var(--s2)"></div><div class="det" id="edet"></div><p class="src">Quilate (ct) mide el peso de una gema: 1 ct = 0,2 g. Kilate (k) mide la pureza del oro.</p></div>
+  </div>
+</section>
+
+<section id="taller" class="rv">
+  <div class="head"><h2>El <em>taller</em></h2><p>De la piedra en bruto a la joya terminada: así se trabaja una pieza fina.</p></div>
+  <div class="gold-split rev"><div class="panel"><div class="tl" id="wtl" style="margin:0"></div></div><div class="panel"><div class="det" id="wdet" style="margin:0"></div></div></div>
+</section>
+
+<section id="exclusivo" class="rv">
+  <div class="head"><h2 class="mv">Exclusividad, <em>pieza a pieza</em></h2><p>Lo natural no se fabrica en serie. Cada piedra trae su propia historia geológica.</p></div>
+  <div class="gold-split rev">
+    <div class="quote"><span>✦</span><p>Elige la talla, la piedra y el metal. Nosotros la hacemos realidad.</p><a class="btn sm" href="#disena">Diseñar mi pieza</a></div>
+    <div class="stackc">
+      <div class="fact"><b>Irrepetibles</b>No existen dos piedras naturales idénticas. En las esmeraldas, las inclusiones llamadas «jardín» funcionan como su huella digital.</div>
+      <div class="fact"><b>Rareza sin cortar</b>El cristal Gachalá, de 858 quilates, se conserva en bruto porque rara vez se preservan cristales de ese tamaño y color: casi siempre se tallan.</div>
+      <div class="fact"><b>Historia en la joya</b>El collar de la Inquisición, de unos 300 años, reúne 15 esmeraldas colombianas y más de 300 diamantes; hoy está en el Smithsonian.</div>
+    </div>
+  </div>
+</section>
+
+<section id="pedido" class="rv">
+  <div class="head"><h2 class="mv">Tu selección</h2><p>Reúne tus piezas y envíanos el pedido por WhatsApp. Te respondemos para coordinar la entrega en Bogotá.</p></div>
+  <div class="two">
+    <div class="panel"><div id="cart"></div><div class="total"><span>Total</span><span id="total">$0</span></div>
+      <a class="btn" id="cwa" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a></div>
+    <div class="panel"><h3>Escríbenos</h3><p style="margin:var(--s2) 0;color:var(--muted)">Atención personalizada en Bogotá: asesoría de tallas, regalos y piezas a medida.</p>
+      <a class="btn" href="https://wa.me/573024770613?text=Hola%20Aurea%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20%F0%9F%92%8E" target="_blank" rel="noopener">+57 302 477 0613</a>
+      <div class="tags"><span>#JoyasBogotá</span><span>#EsmeraldasColombianas</span><span>#JoyeríaFina</span><span>#Oro18K</span></div></div>
+  </div>
+</section>
+</div>
+</main>
+<footer>© 2026 Aurea Joyería · Bogotá, Colombia</footer>
+<dialog id="dlg"><div class="dwrap" id="dbody"></div></dialog>
+<a class="wa" href="https://wa.me/573024770613?text=Hola%20Aurea%2C%20vi%20su%20cat%C3%A1logo%20%F0%9F%92%8E" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+const WA='573024770613';
+const SH={
+ redonda:'<circle cx="50" cy="50" r="40"/>',
+ esmeralda:'<polygon points="28,10 72,10 86,24 86,76 72,90 28,90 14,76 14,24"/>',
+ princesa:'<rect x="16" y="16" width="68" height="68"/>',
+ pera:'<path d="M50 6C50 6 80 40 80 62A30 30 0 0 1 20 62C20 40 50 6 50 6Z"/>',
+ marquesa:'<path d="M50 4C80 28 80 72 50 96C20 72 20 28 50 4Z"/>',
+ ovalada:'<ellipse cx="50" cy="50" rx="32" ry="42"/>',
+ cojin:'<rect x="16" y="16" width="68" height="68" rx="20"/>',
+ cabujon:'<ellipse cx="50" cy="50" rx="38" ry="30"/>'};
+const CUTS={
+ redonda:{n:'Redonda brillante',t:'Brillante',d:'La talla clásica de 57 facetas (58 con culet), pensada para maximizar el brillo. Es la más usada en diamantes y también luce en zafiros y aguamarinas.',u:'solitarios y topos'},
+ esmeralda:{n:'Esmeralda',t:'Escalonada',d:'Rectangular, con esquinas recortadas y facetas en escalones. Protege una piedra delicada por sus inclusiones y resalta su color más que su destello.',u:'anillos, aretes y dijes'},
+ princesa:{n:'Princesa',t:'Brillante',d:'Cuadrada, con facetas de estilo brillante. Aprovecha bien el cristal y da un aire moderno y geométrico.',u:'anillos y aretes'},
+ pera:{n:'Pera o lágrima',t:'Brillante',d:'Mezcla de redonda y marquesa: un extremo redondeado y el otro en punta, como una gota.',u:'dijes, anillos y aretes largos'},
+ marquesa:{n:'Marquesa',t:'Brillante',d:'Alargada y con dos puntas, también llamada navette. Estiliza visualmente el dedo.',u:'anillos'},
+ ovalada:{n:'Ovalada',t:'Brillante',d:'Variante alargada de la redonda, con mucho brillo y una silueta suave. Muy usada en piedras de color.',u:'anillos y dijes'},
+ cojin:{n:'Cojín',t:'Brillante',d:'Cuadrada o rectangular con esquinas redondeadas, parecida a un cojín. Aporta un look clásico y cálido.',u:'anillos y aretes'},
+ cabujon:{n:'Cabujón',t:'Pulido liso',d:'Domo pulido sin facetas. Se usa en piedras opacas o con efectos como el ojo de gato o la estrella, y en cuarzos translúcidos.',u:'dijes y anillos'}};
+function cut(k,fill,mt,attrs){
+  const s=SH[k],inn=n=>'<g transform="translate(50 50) scale('+n+') translate(-50 -50)">'+s+'</g>';
+  const outer=mt?s.replace('/>',' style="stroke:'+mt+';stroke-width:6"/>'):s;
+  const lines='<path d="M50 50V22M50 50H78M50 50V78M50 50H22M50 50L70 30M50 50L70 70M50 50L30 70M50 50L30 30" opacity=".5"/>';
+  const f=k==='cabujon'?'<path d="M30 42Q42 30 58 30" opacity=".6"/>':(k==='esmeralda'?inn(.72)+inn(.46):inn(.72)+inn(.46)+lines);
+  return '<svg '+(attrs||'')+' viewBox="0 0 100 100" class="cut" style="color:var(--ink);fill:'+(fill||'none')+'" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">'+outer+'<g fill="none">'+f+'</g></svg>';}
+const ST=[['Esmeralda','--peridot'],['Aguamarina','--aqua'],['Amatista','--lilac'],['Zafiro','--sapphire'],['Citrino','--citrine'],['Cuarzo rosa','--rose']];
+const MET={'Oro amarillo 18K':'#D9B45A','Oro blanco 18K':'#C9C8D6','Oro rosa 18K':'#DDA48F','Plata 925':'#B8B8C4'};
+function rend(o){
+  const M=MET[o.met],f='var('+ST[o.si][1]+')',
+  S=(x,y,w,r,k)=>{const c=cut(k||o.k,f,M,'x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'"');return r?'<g transform="rotate('+r+')">'+c+'</g>':c},
+  ln=(a,b,c,d,w)=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+M+'" stroke-width="'+(w||3)+'" stroke-linecap="round" fill="none"/>',
+  ring=(cy,r)=>'<circle cx="100" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+M+'" stroke-width="9"/>',
+  chain='<path d="M40 8Q100 44 160 8" fill="none" stroke="'+M+'" stroke-width="2.5"/>',
+  bail=y=>'<circle cx="100" cy="'+y+'" r="6" fill="none" stroke="'+M+'" stroke-width="3.5"/>',
+  pair=g=>g(56)+g(144),hook=x=>'<circle cx="'+x+'" cy="17" r="5" fill="none" stroke="'+M+'" stroke-width="3"/>';
+  let b='',dy=0;
+  switch(o.l){
+   case 'solitario':b=ring(126,46)+S(62,22,76);dy=2;break;
+   case 'halo':{b=ring(128,46);for(let i=0;i<10;i++){const a=i*Math.PI/5;b+=S(100+34*Math.cos(a)-8,58+34*Math.sin(a)-8,16,0,'redonda')}b+=S(76,34,48);dy=5;break}
+   case 'tres':b=ring(128,46)+S(34,42,40)+S(126,42,40)+S(72,28,56);dy=4;break;
+   case 'toi':b=ring(128,46)+S(50,32,52,'-14 76 58')+S(98,32,52,'14 124 58');dy=4;break;
+   case 'cocktail':b=ring(130,44)+S(48,10,104)+S(20,62,28)+S(152,62,28);dy=6;break;
+   case 'topos':b=pair(x=>S(x-30,70,60));break;
+   case 'gota':b=pair(x=>hook(x)+ln(x,22,x,62)+S(x-26,62,52));dy=37;break;
+   case 'aro':b=pair(x=>'<circle cx="'+x+'" cy="96" r="30" fill="none" stroke="'+M+'" stroke-width="7"/>'+S(x-14,112,28));break;
+   case 'cascada':b=pair(x=>ln(x,42,x,50,2.5)+ln(x,86,x,96,2.5)+S(x-12,18,24)+S(x-18,50,36)+S(x-24,96,48));dy=19;break;
+   case 'candelabro':b=pair(x=>S(x-12,20,24)+ln(x,44,x-26,78,2.5)+ln(x,44,x,86,2.5)+ln(x,44,x+26,78,2.5)+S(x-37,76,22)+S(x-15,84,30)+S(x+15,76,22));dy=33;break;
+   case 'dsol':b=chain+bail(34)+ln(100,40,100,42)+S(62,42,76);dy=37;break;
+   case 'corazon':b=chain+bail(42)+ln(100,48,100,62)+'<path d="M100 138C52 100 56 62 82 62C92 62 100 70 100 74C100 70 108 62 118 62C144 62 148 100 100 138Z" fill="none" stroke="'+M+'" stroke-width="7" stroke-linejoin="round"/>'+S(76,76,48);dy=27;break;
+   case 'cruz':b=chain+bail(34)+ln(100,40,100,150,7)+ln(52,100,148,100,7)+S(80,80,40)+S(86,50,28)+S(86,122,28)+S(50,86,28)+S(122,86,28);dy=21;break;
+   case 'locket':b=chain+bail(34)+ln(100,40,100,62)+'<circle cx="100" cy="100" r="38" fill="'+M+'" stroke="'+M+'" stroke-width="6"/><circle cx="100" cy="100" r="31" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>'+S(76,76,48);dy=27;break;
+   case 'inicial':b=chain+bail(34)+ln(100,40,100,66)+'<text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="104" fill="'+M+'">'+(o.ini||'A')+'</text>'+S(118,56,38);dy=27;break;
+  }
+  return '<svg class="pv" viewBox="0 0 200 200"><g transform="translate(0 '+dy+')">'+b+'</g></svg>';
+}
+const gems=[
+ {n:'Quiet Luxury',t:'Anillos',th:'Estatus',l:'solitario',k:'esmeralda',si:0,m:'Oro amarillo 18K',p:2600000,tag:'Una piedra. Cero ruido.'},
+ {n:'Main Character',t:'Anillos',th:'Estatus',l:'halo',k:'ovalada',si:3,m:'Oro blanco 18K',p:2250000,tag:'Entra a la sala y brilla primero.'},
+ {n:'Core Memory',t:'Anillos',th:'Recuerdos',l:'tres',k:'redonda',si:1,m:'Oro rosa 18K',p:1950000,tag:'Pasado, presente y futuro en un dedo.'},
+ {n:'Mi Persona',t:'Anillos',th:'Emociones',l:'toi',k:'pera',si:5,m:'Oro rosa 18K',p:1480000,tag:'Dos piedras, una sola conexión.'},
+ {n:'Boss Energy',t:'Anillos',th:'Estatus',l:'cocktail',k:'cojin',si:2,m:'Oro amarillo 18K',p:2890000,tag:'Para que te miren dos veces.'},
+ {n:'Old Money',t:'Aretes',th:'Estatus',l:'topos',k:'esmeralda',si:0,m:'Oro amarillo 18K',p:1790000,tag:'Discretos. Se nota que son finos.'},
+ {n:'Lluvia de Verano',t:'Aretes',th:'Emociones',l:'gota',k:'pera',si:1,m:'Oro blanco 18K',p:1120000,tag:'Ligeros como el primer día de vacaciones.'},
+ {n:'Memory Hoops',t:'Aretes',th:'Recuerdos',l:'aro',k:'redonda',si:4,m:'Oro amarillo 18K',p:960000,tag:'Argollas que guardan tus mejores días.'},
+ {n:'Mood Swing',t:'Aretes',th:'Emociones',l:'cascada',k:'ovalada',si:2,m:'Plata 925',p:740000,tag:'Se mueven contigo, cambian contigo.'},
+ {n:'Gala Night',t:'Aretes',th:'Estatus',l:'candelabro',k:'marquesa',si:3,m:'Oro blanco 18K',p:2380000,tag:'Para la noche que no vas a olvidar.'},
+ {n:'Primer Brillo',t:'Dijes',th:'Recuerdos',l:'dsol',k:'ovalada',si:4,m:'Oro amarillo 18K',p:690000,tag:'El regalo que marca un antes y un después.'},
+ {n:'Latido',t:'Dijes',th:'Emociones',l:'corazon',k:'redonda',si:5,m:'Oro rosa 18K',p:880000,tag:'Lo que sientes, a la vista.'},
+ {n:'Fe y Fuerza',t:'Dijes',th:'Recuerdos',l:'cruz',k:'redonda',si:0,m:'Oro amarillo 18K',p:1690000,tag:'Cinco piedras para cargar a los tuyos.'},
+ {n:'Relicario Diario',t:'Dijes',th:'Recuerdos',l:'locket',k:'cabujon',si:2,m:'Plata 925',p:560000,tag:'Guarda una foto, una fecha, un secreto.'},
+ {n:'Mi Inicial',t:'Dijes',th:'Estatus',l:'inicial',k:'princesa',si:1,m:'Oro blanco 18K',p:640000,tag:'Tu nombre, tu marca.'}
+];
+gems.forEach(g=>{g.s=ST[g.si][0];g.c=ST[g.si][1]});
+const phrases=['Cada talla cuenta una historia.','Del cristal en bruto a la joya.','Oro, piedra y oficio.','Una pieza pensada para ti.','Colombia: tierra de esmeraldas.'];
+const cart={},fav=new Set();let filter='Todo';
+const fmt=v=>'$'+v.toLocaleString('es-CO')+' COP';
+const $=id=>document.getElementById(id);
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const gemSvg='<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 38 35 18h30l15 20-30 46z"/><path d="M20 38h60M35 18l15 20 15-20M50 38v46"/></svg>';
+$('hero-img').innerHTML=gemSvg;
+$('mq').innerHTML=(phrases.concat(phrases).map(p=>'<span>✦ '+p+'</span>').join(''))+(phrases.concat(phrases).map(p=>'<span>✦ '+p+'</span>').join(''));
+let pi=0;const ph=$('phrase');ph.textContent=phrases[0];
+setInterval(()=>{ph.style.opacity=0;setTimeout(()=>{pi=(pi+1)%phrases.length;ph.textContent=phrases[pi];ph.style.opacity=1},500)},3500);
+
+/* Catálogo */
+['Todo','Anillos','Aretes','Dijes','Estatus','Recuerdos','Emociones','♡ Favoritas'].forEach(f=>{
+  const b=document.createElement('button');b.className='chip'+(f==='Todo'?' on':'');b.textContent=f;
+  b.onclick=()=>{filter=f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));draw()};
+  $('chips').appendChild(b)});
+function draw(){
+  const g=$('grid');g.innerHTML='';
+  gems.forEach((x,i)=>{
+    if(filter==='♡ Favoritas'?!fav.has(i):(filter!=='Todo'&&x.t!==filter&&x.th!==filter))return;
+    const d=document.createElement('article');d.className='card';d.id='p'+i;
+    d.innerHTML='<div class="ph" style="background-color:var('+x.c+')">'+rend({l:x.l,k:x.k,si:x.si,met:x.m,ini:'A'})+
+     '<span class="badge">'+x.th+'</span><button class="heart'+(fav.has(i)?' on':'')+'" aria-label="Favorita">'+(fav.has(i)?'♥':'♡')+'</button>'+
+     '<label class="up">Subir imagen<input type="file" accept="image/*"></label></div>'+
+     '<div class="info"><span class="stone">'+x.t+' · Talla '+CUTS[x.k].n+'</span><h3>'+x.n+'</h3><span class="tag">'+x.tag+'</span><span class="meta">'+x.s+' · '+x.m+'</span><span class="price">'+fmt(x.p)+'</span>'+
+     '<div class="acts"><button class="btn ghost sm add">Añadir</button><button class="btn sm more">Ver detalles</button></div></div>';
+    d.querySelector('input').onchange=e=>{const f=e.target.files[0];if(!f)return;const p=d.querySelector('.ph');p.style.backgroundImage='url('+URL.createObjectURL(f)+')';p.querySelector('svg').style.display='none'};
+    d.querySelector('.heart').onclick=()=>{fav.has(i)?fav.delete(i):fav.add(i);$('hc').textContent=fav.size?fav.size:'';draw()};
+    d.querySelector('.add').onclick=e=>{add('p'+i,x.n+' ('+x.t.slice(0,-1).toLowerCase()+')',x.p);e.target.textContent='Añadida ✓'};
+    d.querySelector('.more').onclick=()=>detail(i);
+    g.appendChild(d)});
+  if(!g.children.length)g.innerHTML='<p class="empty">Aquí aparecerán tus favoritas ♡</p>';
+}
+draw();
+
+/* Esmeraldas */
+const SP='<path class="s" pathLength="1" d="M0 100A100 100 0 0 1 100 0A61.8 61.8 0 0 1 161.8 61.8A38.2 38.2 0 0 1 123.6 100A23.6 23.6 0 0 1 100 76.4A14.6 14.6 0 0 1 114.6 61.8"/>';
+$('hero-img').insertAdjacentHTML('beforeend','<svg class="sp2" viewBox="0 0 100 161.8"><g transform="translate(100 0) rotate(90)">'+SP+'</g></svg>');
+const es=$('emslot');es.innerHTML='<svg class="sp2" viewBox="0 0 161.8 100">'+SP+'</svg>'+gemSvg+'<label class="up">Subir imagen<input type="file" accept="image/*"></label>';
+es.querySelector('input').onchange=e=>{const f=e.target.files[0];if(f)es.style.backgroundImage='url('+URL.createObjectURL(f)+')'};
+const ev=[
+ ['~1000 a. C.','Minería indígena','Arqueólogos estiman que los pueblos del actual Boyacá ya extraían y comerciaban esmeraldas hacia el año 1000 a. C., mucho antes de la llegada de los españoles.'],
+ ['1558','La Corona llega a Muzo','Tras intentos fallidos, fuerzas españolas con aliados indígenas entraron al territorio muzo y comenzaron a explotar las minas en nombre de la Corona. El trabajo forzado diezmó a la población nativa.'],
+ ['1810','Minas de la nación','Con la independencia, las minas que eran propiedad real pasaron al control del gobierno colombiano. Los mineros independientes, llamados guaqueros, siguieron trabajando.'],
+ ['1879','Esmeraldas trapiche','Se publicó la primera breve descripción de las esmeraldas «trapiche» de Muzo, con radios oscuros que recuerdan la rueda de un trapiche, el molino de caña.'],
+ ['1967','La Gachalá','En la mina Vega de San Juan, en Gachalá (Cundinamarca), apareció un cristal de 858 quilates (unos 172 g). Harry Winston lo donó al Smithsonian en 1969.']];
+ev.forEach((x,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=x[0];b.onclick=()=>{document.querySelectorAll('#tl .chip').forEach(c=>c.classList.toggle('on',c===b));$('tdet').innerHTML='<h3>'+x[1]+'</h3><p style="margin-top:var(--s1)">'+x[2]+'</p>'};$('tl').appendChild(b)});
+$('tl').firstChild.click();
+function meter(id,did,items){const c=$(id),d=$(did);items.forEach(it=>{const b=document.createElement('button');b.className='m';b.innerHTML='<span>'+it[0]+'</span><span class="bar"><i style="--w:'+it[1]+'%"></i></span>';b.onclick=()=>{c.querySelectorAll('.m').forEach(x=>x.classList.remove('on'));b.classList.add('on');d.textContent=it[2]};c.appendChild(b)});c.firstChild.click()}
+meter('mohs','mdet',[
+ ['Peridoto · 6,5–7',68,'Variedad de gema del olivino; su verde proviene del hierro. Se raya con más facilidad que otras piedras: pide cuidado.'],
+ ['Cuarzo · 7',70,'Amatista (violeta), citrino (amarillo) y cuarzo rosa son variedades del mismo mineral, el cuarzo.'],
+ ['Esmeralda · 7,5–8',77,'Es un berilo coloreado por cromo y/o vanadio. Aunque es dura, sus inclusiones la hacen delicada ante los golpes.'],
+ ['Aguamarina · 7,5–8',77,'También es berilo, de la misma familia de la esmeralda; su azul viene del hierro.'],
+ ['Zafiro · 9',90,'Variedad de corindón, el mismo mineral del rubí. Muy resistente para el uso diario.'],
+ ['Diamante · 10',100,'Carbono puro y el material más duro de la escala de Mohs.']]);
+meter('met','edet',[
+ ['Oro 24 k · 100 %',100,'Oro puro. Es muy blando, por eso en joyería casi siempre se alea con otros metales.'],
+ ['Oro 18 k · 75 %',75,'18 de 24 partes son oro (75 %); el resto son metales que le dan dureza y matiz.'],
+ ['Oro 14 k · 58,3 %',58.3,'14 de 24 partes de oro: más resistente y económico que el 18 k.'],
+ ['Plata 925 · 92,5 %',92.5,'«Sterling»: 92,5 % de plata y el resto, normalmente cobre, para endurecerla.'],
+ ['Platino 950 · 95 %',95,'Con 95 % de platino, es una de las aleaciones más puras y densas usadas en joyería.']]);
+
+/* Detalle */
+const dlg=$('dlg');
+function detail(i){const x=gems[i],c=CUTS[x.k];
+  $('dbody').innerHTML='<div class="dph" style="background:var('+x.c+')">'+rend({l:x.l,k:x.k,si:x.si,met:x.m,ini:'A'})+'</div><div class="dtx"><span class="stone">'+x.th+' · '+x.t+'</span><h3>'+x.n+'</h3><span class="tag">'+x.tag+'</span><ul><li>Talla: '+c.n+'</li><li>Piedra: '+x.s+'</li><li>Metal: '+x.m+'</li></ul><span class="price">'+fmt(x.p)+'</span><div class="acts"><button class="btn ghost sm" id="da">Añadir</button><a class="btn sm" target="_blank" rel="noopener" href="'+wa('Hola Aurea, me interesa: '+x.n+' · '+x.s+' · talla '+c.n+' · '+x.m+' ('+fmt(x.p)+')')+'">Pedir</a><button class="btn ghost sm" id="dc">Personalizar</button><button class="btn ghost sm" id="dx">Cerrar</button></div></div>';
+  $('da').onclick=()=>{add('p'+i,x.n+' ('+x.t.slice(0,-1).toLowerCase()+')',x.p);dlg.close()};$('dx').onclick=()=>dlg.close();
+  $('dc').onclick=()=>{dlg.close();loadCfg(i);$('disena').scrollIntoView()};
+  dlg.showModal()}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* Tallas */
+const tg=$('tgrid');
+Object.keys(CUTS).forEach(k=>{const b=document.createElement('button');b.className='cutb';b.innerHTML=cut(k)+'<span>'+CUTS[k].n+'</span>';
+  b.onclick=()=>{document.querySelectorAll('.cutb').forEach(x=>x.classList.toggle('on',x===b));$('tbig').innerHTML=cut(k,'rgba(255,255,255,.5)');$('ttx').innerHTML='<span class="stone">'+CUTS[k].t+'</span><h3>'+CUTS[k].n+'</h3><p style="margin:var(--s1) 0">'+CUTS[k].d+'</p><p class="src">Ideal en '+CUTS[k].u+'.</p>'};tg.appendChild(b)});
+tg.firstChild.click();
+/* Diseña tu joya */
+const cf={id:0,k:'esmeralda',si:0,met:'Oro amarillo 18K',ini:'A'};let cn=0;
+function loadCfg(i){const x=gems[i];Object.assign(cf,{id:i,k:x.k,si:x.si,met:x.m});cfg()}
+function cfg(){
+  const cur=gems[cf.id];
+  const grp=[['Pieza','ty',['Anillos','Aretes','Dijes'].map(v=>[v,v])],
+   ['Modelo','id',gems.map((g,i)=>[i,g.n,g.t]).filter(o=>o[2]===cur.t).map(o=>[o[0],o[1]])],
+   ['Talla','k',Object.keys(CUTS).map(k=>[k,CUTS[k].n])],['Piedra','si',ST.map((x,i)=>[i,x[0]])],['Metal','met',Object.keys(MET).map(v=>[v,v])]];
+  if(cur.l==='inicial')grp.push(['Inicial','ini',['A','D','L','M','S','V'].map(v=>[v,v])]);
+  $('cfg').innerHTML=grp.map(g=>'<div class="cg"><b>'+g[0]+'</b><div>'+g[2].map(o=>'<button class="chip'+((g[1]==='ty'?cur.t:cf[g[1]])===o[0]?' on':'')+'" data-g="'+g[1]+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div></div>').join('');
+  $('cfg').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const g=b.dataset.g,v=b.dataset.v;
+    if(g==='ty')loadCfg(gems.findIndex(x=>x.t===v));else if(g==='id')loadCfg(+v);else{cf[g]=g==='si'?+v:v;cfg()}});
+  $('dprev').innerHTML=rend({l:cur.l,k:cf.k,si:cf.si,met:cf.met,ini:cf.ini});
+  const name=cur.n+' ('+cur.t.slice(0,-1).toLowerCase()+') · '+ST[cf.si][0]+' · talla '+CUTS[cf.k].n+' · '+cf.met+(cur.l==='inicial'?' · inicial '+cf.ini:'');
+  $('cwa2').href=wa('Hola Aurea, quiero cotizar esta pieza a medida: '+name);
+  $('cadd').onclick=()=>{add('c'+(cn++),'A medida: '+name,0)};
+}
+cfg();
+/* Taller */
+const wk=[['Engastado','Es el montaje de la piedra en el metal. Las garras elevan la piedra y le dan más luz; el bisel rodea el borde con metal y la protege más; el halo suma un círculo de piedras pequeñas alrededor.'],
+ ['Fabricación','Diseño, modelado a mano o en 3D, fundición o tallado del metal, engaste, pulido y control de calidad. Cada paso se revisa antes de entregar la pieza.'],
+ ['Certificación','Un informe gemológico independiente describe la piedra: tipo, talla, peso, color, origen y tratamientos. En el oro, el punzón 750 indica 18 quilates.'],
+ ['Tratamientos','Es habitual realzar la claridad de las esmeraldas con aceites o resinas que rellenan fisuras superficiales. Debe declararse, y condiciona el cuidado de la joya.']];
+wk.forEach((x,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=x[0];b.onclick=()=>{document.querySelectorAll('#wtl .chip').forEach(c=>c.classList.toggle('on',c===b));$('wdet').innerHTML='<h3>'+x[0]+'</h3><p style="margin-top:var(--s1)">'+x[1]+'</p>'};$('wtl').appendChild(b)});
+$('wtl').firstChild.click();
+/* Pedido */
+function add(key,n,p){cart[key]=cart[key]||{n:n,p:p,q:0};cart[key].q++;render()}
+function render(){
+  const ks=Object.keys(cart).filter(k=>cart[k].q>0);let t=0,qt=0,n=0,msg='Hola Aurea, quiero hacer este pedido en Bogotá:\n';
+  $('cart').innerHTML=ks.length?ks.map(k=>{const c=cart[k];n+=c.q;if(c.p)t+=c.p*c.q;else qt++;msg+='• '+c.q+' x '+c.n+(c.p?' ('+fmt(c.p*c.q)+')':' (a cotizar)')+'\n';
+    return '<div class="row"><span>'+c.n+'</span><span><button onclick="chg(\''+k+'\',-1)">−</button> '+c.q+' <button onclick="chg(\''+k+'\',1)">+</button></span><span>'+(c.p?fmt(c.p*c.q):'A cotizar')+'</span></div>'}).join(''):'<p class="empty">Aún no has añadido piezas.</p>';
+  msg+='Total: '+fmt(t)+(qt?' + piezas a cotizar':'');
+  $('total').textContent=fmt(t)+(qt?' +':'');$('cc').textContent=n;
+  $('cwa').href=ks.length?wa(msg):wa('Hola Aurea, quiero asesoría para elegir una joya 💎');
+}
+function chg(k,d){cart[k].q=Math.max(0,cart[k].q+d);render()}
+render();
+
+/* Efectos */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+document.querySelectorAll('.rv').forEach(e=>io?io.observe(e):e.classList.add('in'));
+/* Títulos con movimiento */
+function sp(n,c){[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const w=document.createElement('span');w.className='w';const q=document.createElement('span');q.textContent=t;q.style.setProperty('--i',c.i++);w.append(q);f.append(w)});k.replaceWith(f)}else sp(k,c)})}
+const mvs=[...document.querySelectorAll('.mv')];
+mvs.forEach(h=>{sp(h,{i:0});io?io.observe(h):h.classList.add('in')});
+let tk=false;
+addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{mvs.forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)h.style.transform='translateX('+((r.top-innerHeight/2)*.04).toFixed(1)+'px)'});tk=false})},{passive:true});
+document.querySelectorAll('.bar,.sp2').forEach(e=>io&&io.observe(e));
+document.addEventListener('click',e=>{const s=document.createElement('span');s.className='sp';s.textContent='✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--dx',(Math.random()*40-20)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),800)});
+</script>
+</body>
+</html>
